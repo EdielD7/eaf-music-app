@@ -1,0 +1,28 @@
+# Dependências
+node_modules
+
+# Build
+dist
+dist-ssr
+*.tsbuildinfo
+coverage
+
+# Logs
+*.log
+npm-debug.log*
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Editor / SO
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Claude Code (configurações locais)
+.claude/settings.local.json

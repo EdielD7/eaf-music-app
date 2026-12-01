@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+@import '@fontsource/press-start-2p/400.css';
+@import '@fontsource/vt323/400.css';
+
+/*
+ * Tema retrofuturista: fundo roxo-noite, neons magenta / ciano / amarelo,
+ * tipografia pixelada. Os tokens viram utilitários do Tailwind
+ * (ex.: bg-night-900, text-neon-cyan, font-pixel, shadow-neon-pink).
+ */
+@theme {
+  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --font-terminal: 'VT323', ui-monospace, monospace;
+
+  --color-night-950: #05010f;
+  --color-night-900: #0b0420;
+  --color-night-800: #160a3a;
+  --color-night-700: #241257;
+  --color-night-600: #3a1f80;
+
+  --color-neon-pink: #ff2bd6;
+  --color-neon-cyan: #22f3ff;
+  --color-neon-yellow: #ffe94d;
+  --color-neon-green: #3dff8a;
+  --color-neon-red: #ff3b5c;
+  --color-neon-purple: #a855ff;
+
+  --shadow-neon-pink: 0 0 4px #ff2bd6, 0 0 16px #ff2bd6aa, 0 0 32px #ff2bd655;
+  --shadow-neon-cyan: 0 0 4px #22f3ff, 0 0 16px #22f3ffaa, 0 0 32px #22f3ff55;
+  --shadow-neon-green: 0 0 4px #3dff8a, 0 0 16px #3dff8aaa;
+  --shadow-neon-red: 0 0 4px #ff3b5c, 0 0 16px #ff3b5caa;
+
+  --animate-flicker: flicker 4s infinite steps(1);
+  --animate-blink: blink 1s infinite steps(1);
+
+  @keyframes flicker {
+    0%,
+    19%,
+    21%,
+    62%,
+    64%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    63% {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-dvh bg-night-900 font-terminal text-xl text-white antialiased;
+    background-image:
+      radial-gradient(ellipse at top, #3a1f8066, transparent 60%),
+      radial-gradient(ellipse at bottom, #ff2bd622, transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Pixel art nítida em imagens/SVGs */
+  img,
+  svg {
+    image-rendering: pixelated;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-neon-yellow;
+  }
+}
+
+@layer components {
+  /* Texto com brilho neon */
+  .text-glow-pink {
+    @apply text-neon-pink;
+    text-shadow:
+      0 0 4px #ff2bd6,
+      0 0 12px #ff2bd6aa;
+  }
+  .text-glow-cyan {
+    @apply text-neon-cyan;
+    text-shadow:
+      0 0 4px #22f3ff,
+      0 0 12px #22f3ffaa;
+  }
+  .text-glow-yellow {
+    @apply text-neon-yellow;
+    text-shadow:
+      0 0 4px #ffe94d,
+      0 0 12px #ffe94daa;
+  }
+
+  /* Moldura "pixelada" com cantos em degrau */
+  .pixel-frame {
+    clip-path: polygon(
+      0 8px,
+      4px 8px,
+      4px 4px,
+      8px 4px,
+      8px 0,
+      calc(100% - 8px) 0,
+      calc(100% - 8px) 4px,
+      calc(100% - 4px) 4px,
+      calc(100% - 4px) 8px,
+      100% 8px,
+      100% calc(100% - 8px),
+      calc(100% - 4px) calc(100% - 8px),
+      calc(100% - 4px) calc(100% - 4px),
+      calc(100% - 8px) calc(100% - 4px),
+      calc(100% - 8px) 100%,
+      8px 100%,
+      8px calc(100% - 4px),
+      4px calc(100% - 4px),
+      4px calc(100% - 8px),
+      0 calc(100% - 8px)
+    );
+  }
+}
+
+/* Efeito de scanlines de monitor CRT por cima de tudo */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: repeating-linear-gradient(to bottom, #0000 0 2px, #0000002e 2px 4px);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
